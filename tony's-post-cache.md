@@ -13,6 +13,7 @@ Relations
 
 The new idea is to think of Events as a thing that a person would like to track, and an Occurrence as a instance of an event with a specific time and date. It works best if we think about it with an example. You have a 'Weekly Staff Meeting', this is an Event. Its a meeting that happens every week. Now 'Tuesday's Staff Meeting' is an Occurrence. It is a specific instance of the Event 'Weekly Staff Meeting'. So now lets look at how this works with the code.
 
+```python
 >>> user = User.objects.get(username='thauber')
 >>> start = datetime.datetime(2008,1,1,14,0)
 >>> end = datetime.datetime(2008,1,1,15,0)
@@ -23,7 +24,7 @@ The new idea is to think of Events as a thing that a person would like to track,
 ...           rule = rule,
 ...           description = "description")
 >>> event.create_relation(user)
-
+```
 
 What we just created here was an event called "Staff Meeting." Don't worry about the create_relation line we will deal with that in Relations. Now we can worry about getting the Occurrences. Lets say that you want all occurrences of that event from today to a week from today.
 
@@ -38,9 +39,11 @@ This would return all of the occurrences of this event between start and end.
 # Periods
 So now you have a list of events, and you would like all of the occurrences for that list. You can do this with the Period class.
 
+```python
 >>> events = Event.objects.get_for_object(user)
 >>> period = Period(events, start, end)
 >>> period.get_occurrences()
+```
 
 If you are wondering why there is a class for this there are several reasons.
 
@@ -53,12 +56,14 @@ If you are wondering why there is a class for this there are several reasons.
 
 2) It can be subclassed so that special functionality can be added to special periods. Some subclasses that are included out-of-the-box are Month, Week, and Day. These subclasses have some specific functionality that you may find helpful, for example Month has get_weeks, which returns the Week periods for that specific Month period. Month, Week, and Day are all initialized by a date or a datetime object.
 
+```python
 >>> date = datetime.datetime(2008,5,20)
 >>> month = Month(date)
 >>> month.start
 datetime.datetime(2008,5,1,0,0)
 >>> month.end
 datetime.datetime(2008,6,1,0,0)
+```
 
 Notice that the end of a period is not inclusive in the period.
 To see more information on the Period class you should view the source.
@@ -86,15 +91,23 @@ Eventually the admin will be easier to work with for this model, and it will com
 
 There is a built in relationship table for relating events to generic objects. This also works with calendars. You do not need to worry about the relationship table as it all happens behind the scene. Lets say you want to relate a calendar to a Group, which represents a group of users. This is really simple to do.
 
+```python
 >>> group = Group.objects.get(name = "Pythonistas")
 >>> cal = Calendar.objects.get(name = "Pythonistas' Calendar")
 >>> cal.create_relation(group)
+```
 
 # Now to get that calendar
+
+```python
 >>> Calendar.objects.get_calendars_for_object(group)
+```
+
 Both Calendar and Event have create_relation functions. If you know that there should only be one Calendar you can use get_calendar_for_object. It will return one Calendar or raise Calendar.DoesNotExist. Or if you only want there to be one calendar, but you don't know if there is one you can use get_or_create_calendar.
 
+```python
 >>> Calendar.objects.get_or_create_calendar(group, name = "Pythonistas' Calendar")
+```
 
 As you can see there is an optional keyword name. If the Calendar needs to be created it will get the name name.
 
