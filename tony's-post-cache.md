@@ -28,10 +28,11 @@ The new idea is to think of Events as a thing that a person would like to track,
 
 What we just created here was an event called "Staff Meeting." Don't worry about the create_relation line we will deal with that in Relations. Now we can worry about getting the Occurrences. Lets say that you want all occurrences of that event from today to a week from today.
 
-
+```python
 >>> start = datetime.datetime.now()
 >>> end = start + datetime.timedelta(days=7)
 >>> event.get_occurrence(start, end)
+```
 
 This would return all of the occurrences of this event between start and end.
 
